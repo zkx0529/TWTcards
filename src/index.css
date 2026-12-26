@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+
+/* 原生下拉展开的选项列表由浏览器绘制，不继承页面背景，
+   必须显式指定配色，否则在深色主题下出现浅底浅字的不可读列表。 */
+@layer base {
+  select,
+  textarea,
+  input {
+    color-scheme: dark;
+  }
+
+  select option,
+  select optgroup {
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+  }
+
+  select option:checked {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
